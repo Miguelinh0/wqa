@@ -9,13 +9,13 @@ import {
   Flash,
   MARKER,
   MONO,
-  MONOTON,
   MONTSERRAT,
   TYPE,
   clamp,
   hit,
   shake,
 } from "../components/fx";
+import { LedSign } from "../components/LedSign";
 import { Bottle, Building, Candle, Gate, House, Nurse, Rain } from "../components/shapes";
 
 type P = { duration: number };
@@ -610,18 +610,8 @@ export const CierreScene: React.FC<P> = ({ duration: D }) => {
             "repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 70px), repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 140px)",
         }}
       />
-<div style={{ position: "absolute", top: 520, width: "100%", textAlign: "center" }}>
-        <div
-          style={{
-            fontFamily: MONOTON,
-            fontSize: 250,
-            color: on > 0.5 ? "#fff0f2" : "#4a2a3a",
-            textShadow: on > 0.5 ? `0 0 10px #fff, 0 0 30px ${C.red}, 0 0 70px ${C.red}, 0 0 140px ${C.pink}` : "none",
-            opacity: 0.4 + on * 0.6,
-          }}
-        >
-          JANE!
-        </div>
+      <div style={{ position: "absolute", top: 560, width: "100%" }}>
+        <LedSign text="JANE!" frame={frame} fontSize={280} startAt={4} />
       </div>
       <div
         style={{
