@@ -11,12 +11,12 @@ export const SongDrop: React.FC<{
 }> = ({ duration, songSrc, songOffsetSec }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const letters = "JANE".split("");
+  const letters = "JANE!".split("");
 
   return (
     <AudioPulse src={songSrc} offsetSec={songOffsetSec}>
       {({ bass, spectrum }) => {
-        const travel = frame * 0.035 + bass * 0.02;
+        const travel = frame * 0.012 + bass * 0.01;
         const exit = interpolate(frame, [duration - 8, duration], [0, 1], clamp);
         return (
           <AbsoluteFill
@@ -29,7 +29,7 @@ export const SongDrop: React.FC<{
                 .padStart(2, "0")} 0%, ${C.bg1} 45%, ${C.bg0} 100%)`,
             }}
           >
-            <Starfield travel={travel} streak={0.06 + bass * 0.08} />
+            <Starfield travel={travel} streak={0.02 + bass * 0.05} tint={C.cream} opacity={0.6} />
 
             {/* anillo de espectro */}
             <svg width={1080} height={1920} style={{ position: "absolute" }}>
@@ -46,7 +46,7 @@ export const SongDrop: React.FC<{
                     y1={cy + Math.sin(a) * r0}
                     x2={cx + Math.cos(a) * r1}
                     y2={cy + Math.sin(a) * r1}
-                    stroke={i % 3 === 0 ? C.cyan : C.orange}
+                    stroke={i % 3 === 0 ? C.cream : C.orange}
                     strokeWidth={12}
                     strokeLinecap="round"
                     opacity={0.85}
@@ -78,12 +78,12 @@ export const SongDrop: React.FC<{
                       split={bass * 16 + interpolate(s, [0, 1], [30, 0])}
                       style={{
                         fontFamily: MONOTON,
-                        fontSize: 250,
+                        fontSize: 215,
                         color: C.cream,
                         lineHeight: 1,
                         scale: String(interpolate(s, [0, 1], [4, 1])),
                         opacity: interpolate(s, [0, 0.15], [0, 1], clamp),
-                        textShadow: `0 0 ${20 + bass * 60}px ${C.pink}, 0 0 80px ${C.orange}`,
+                        textShadow: `0 0 ${20 + bass * 60}px ${C.red}, 0 0 80px ${C.pink}`,
                       }}
                     >
                       {l}
@@ -105,10 +105,10 @@ export const SongDrop: React.FC<{
               }}
             >
               <div style={{ fontFamily: ANTON, fontSize: 96, color: C.cream, letterSpacing: 4 }}>
-                JEFFERSON STARSHIP
+                THE LONG FACES
               </div>
               <div style={{ fontFamily: MONO, fontSize: 40, color: C.orange, letterSpacing: 10, marginTop: 10 }}>
-                · 1979 ·
+                · 2018 ·
               </div>
             </div>
 

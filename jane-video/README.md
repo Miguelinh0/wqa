@@ -1,11 +1,11 @@
-# Jane — la historia detrás de la canción (video vertical animado)
+# "Jane!" (The Long Faces) — la historia que cuenta la canción (video vertical animado)
 
 Video 1080×1920 a 30 fps hecho con código usando [Remotion](https://remotion.dev).
 Estructura:
 
-1. **Gancho** (voz) — 1978, la banda se derrumba, electrocardiograma que se aplana, la aguja cae sobre el vinilo.
-2. **Drop** — suena "Jane…": letras de neón que golpean con el bajo de la canción, anillo de espectro y estrellas en warp.
-3. **Historia** (voz + canción de fondo bajita), 8 escenas: la caída, la llamada, la banda nueva, el estudio, el secreto de Jane, el éxito (#14 Billboard), el legado y el cierre con llamado a seguir.
+1. **Gancho** (voz): parece una canción de amor → la enfermera a la luz de una vela → "31" con marcas rayadas → la aguja cae sobre el vinilo.
+2. **Drop**: suena "Jane you early…" con letras de neón "JANE!" que golpean con el bajo real de la canción.
+3. **Historia de Jane Toppan** (voz + canción de fondo bajita), 8 escenas: la huérfana Honora Kelley, el contrato con los Toppan donde le cambian el nombre, "Jolly Jane" la enfermera, la morfina y el pulso que se apaga, la casa de los Davis apagándose ventana por ventana, el periódico del arresto y la confesión (31… ¿100?), las rejas del psiquiátrico de Taunton (1902–1938) y el cierre con llamado a seguir.
 
 Subtítulos animados palabra por palabra, efectos de sonido propios (`public/sfx`), grano de película y viñeta.
 

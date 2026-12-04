@@ -13,6 +13,8 @@ import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
 import { loadFont as loadMarker } from "@remotion/google-fonts/PermanentMarker";
 import { loadFont as loadMonoton } from "@remotion/google-fonts/Monoton";
 import { loadFont as loadMono } from "@remotion/google-fonts/SpaceMono";
+import { loadFont as loadCinzel } from "@remotion/google-fonts/Cinzel";
+import { loadFont as loadTypewriter } from "@remotion/google-fonts/SpecialElite";
 
 export const ANTON = loadAnton("normal", { weights: ["400"], subsets: ["latin"] })
   .fontFamily;
@@ -33,15 +35,19 @@ export const MONO = loadMono("normal", {
   subsets: ["latin"],
 }).fontFamily;
 
+export const CINZEL = loadCinzel("normal", { weights: ["700", "900"], subsets: ["latin"] }).fontFamily;
+export const TYPE = loadTypewriter("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
+
 export const C = {
-  bg0: "#07040d",
-  bg1: "#1a0b2e",
-  orange: "#ff7a1a",
-  pink: "#ff2e88",
-  cyan: "#3de0ff",
-  cream: "#ffe9c7",
+  bg0: "#050608",
+  bg1: "#1a1418",
+  orange: "#ff4040", // acento principal: rojo sangre
+  pink: "#a3122e", // carmesí
+  cyan: "#8fd8c8", // verde fantasma
+  cream: "#f3e6cc", // pergamino
   red: "#ff2b2b",
-  gold: "#ffc53d",
+  gold: "#e8b04a", // luz de vela
+  ink: "#1d1a2b",
 };
 
 export const clamp = {

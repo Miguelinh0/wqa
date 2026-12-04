@@ -1,4 +1,8 @@
-# Guion para ElevenLabs — "La historia de Jane"
+# Guion para ElevenLabs — "Jane!" (The Long Faces): la historia que cuenta la canción
+
+Se dice que la canción habla de **Jane Toppan, "Jolly Jane"**, una enfermera de Massachusetts
+que confesó 31 asesinatos. La banda nunca dio un significado oficial, por eso el guion dice
+"se dice que".
 
 Genera **dos audios** por separado y guárdalos en `public/audio/`:
 
@@ -6,40 +10,40 @@ Genera **dos audios** por separado y guárdalos en `public/audio/`:
 |---|---|
 | `public/audio/gancho.mp3` | Voz del gancho (antes de la canción) |
 | `public/audio/historia.mp3` | Voz de la historia (después de la canción) |
-| `public/audio/jane.mp3` | La canción "Jane" (Jefferson Starship, 1979) |
+| `public/audio/jane.mp3` | La canción "Jane!" de The Long Faces |
 
-Consejo de voz: narrador masculino o femenino grave, tono documental/misterioso,
-estabilidad ~40 %, estilo ~30 %. Deja una pausa corta (los "…" ayudan) entre bloques.
+Consejo de voz: tono de cuento de terror, grave y pausado. Estabilidad ~35 %, estilo ~35 %.
+Los "…" marcan pausas dramáticas.
 
 ---
 
 ## 1) GANCHO → `gancho.mp3`  (~8 s)
 
-> En 1978 esta banda se desmoronó en plena gira. Perdió a sus dos cantantes… y a su baterista. Todos la daban por muerta. Hasta que sonó esto.
+> Esta canción suena a canción de amor… pero se dice que habla de una enfermera que confesó treinta y un asesinatos. Escúchala.
 
-*(aquí entra la canción en la parte "Jane…" ~9 s)*
+*(aquí entra la canción en la parte "Jane you early…", unos 9 s)*
 
 ---
 
-## 2) HISTORIA → `historia.mp3`  (~60 s)
+## 2) HISTORIA → `historia.mp3`  (~70 s)
 
 Léelo en un solo audio, con una pausa de medio segundo entre párrafos:
 
-> La banda era Jefferson Starship. En la gira europea de 1978 todo explotó: Grace Slick y Marty Balin, sus dos voces, se fueron.
+> Antes de ser Jane, se llamaba Honora Kelley. Nació en Boston a mediados del 1800… y siendo una niña, su padre la dejó en un orfanato.
 >
-> Paul Kantner no se rindió. Levantó el teléfono y llamó a Mickey Thomas, la voz de Fooled Around and Fell in Love.
+> Después la entregaron como sirvienta a la familia Toppan, en Lowell. Ahí le quitaron hasta su nombre: desde entonces fue Jane Toppan.
 >
-> En la batería sumaron a Aynsley Dunbar, que venía de Journey. Y dejaron que la guitarra de Craig Chaquico rugiera como nunca.
+> Años más tarde estudió enfermería en Cambridge. Era tan simpática que todos la llamaban Jolly Jane… la alegre Jane.
 >
-> En junio de 1979 entraron al estudio. El bajista David Freiberg traía una canción escrita con Jim McPherson. Se llamaba Jane.
+> Pero detrás de esa sonrisa, Jane experimentaba con sus pacientes. Les daba morfina a escondidas… y miraba cómo se apagaban.
 >
-> ¿Y quién era Jane? Freiberg lo confesó: era una exnovia suya… que ni siquiera se llamaba Jane.
+> En 1901 llegó a cuidar a la familia Davis, en Cape Cod. En pocas semanas murieron la madre, el padre y dos de sus hijas.
 >
-> Jane abrió el disco Freedom at Point Zero y llegó al número 14 del Billboard. La banda que todos daban por muerta estaba más viva que nunca.
+> Un análisis encontró veneno en la hija menor. Jane fue arrestada en octubre de 1901… y confesó treinta y un asesinatos. Algunos creen que fueron cerca de cien.
 >
-> Décadas después sigue sonando: en la película Wet Hot American Summer, en GTA IV, en Rock Band… y hoy es la entrada del luchador Orange Cassidy.
+> La declararon demente. Pasó el resto de su vida encerrada en el hospital psiquiátrico de Taunton, donde murió en 1938.
 >
-> Una canción para una chica que no se llamaba Jane… salvó a toda una banda. Sígueme para más historias detrás de las canciones.
+> Más de un siglo después, una banda inglesa le cantó como si fuera una canción de amor. Ahora, cada vez que escuches Jane… sabrás quién era. Sígueme para más historias detrás de las canciones.
 
 Si cambias el texto en ElevenLabs, cambia también el mismo texto en `src/config.ts`
 (los subtítulos salen de ahí).

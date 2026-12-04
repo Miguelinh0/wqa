@@ -7,27 +7,27 @@ import { C, FilmLook, Starfield, clamp } from "./components/fx";
 import { HookScene } from "./scenes/HookScene";
 import { SongDrop } from "./scenes/SongDrop";
 import {
-  BandaScene,
-  CaidaScene,
+  ArrestoScene,
   CierreScene,
-  EstudioScene,
-  ExitoScene,
-  LegadoScene,
-  LlamadaScene,
-  SecretoScene,
+  DavisScene,
+  EncierroScene,
+  EnfermeraScene,
+  HuerfanaScene,
+  NombreScene,
+  VenenoScene,
 } from "./scenes/StoryScenes";
 import { Timeline } from "./timeline";
 
 export type JaneProps = { timeline: Timeline | null };
 
 const SCENES: Record<BeatId, React.FC<{ duration: number }>> = {
-  caida: CaidaScene,
-  llamada: LlamadaScene,
-  banda: BandaScene,
-  estudio: EstudioScene,
-  secreto: SecretoScene,
-  exito: ExitoScene,
-  legado: LegadoScene,
+  huerfana: HuerfanaScene,
+  nombre: NombreScene,
+  enfermera: EnfermeraScene,
+  veneno: VenenoScene,
+  davis: DavisScene,
+  arresto: ArrestoScene,
+  encierro: EncierroScene,
   cierre: CierreScene,
 };
 
@@ -118,21 +118,22 @@ export const JaneVideo: React.FC<JaneProps> = ({ timeline }) => {
       )}
 
       {/* efectos de sonido */}
-      <Sfx src="boom.wav" at={3} volume={0.7} />
+      <Sfx src="boom.wav" at={Math.round(t.hookFrames * 0.3)} volume={0.6} />
+      <Sfx src="boom.wav" at={Math.round(t.hookFrames * 0.6)} volume={0.7} />
       <Sfx src="riser.wav" at={dropAt - 75} volume={0.35} />
       <Sfx src="boom.wav" at={dropAt} volume={0.9} />
       {t.beats.map((b, i) => (
         <React.Fragment key={b.id}>
           <Sfx src="whoosh.wav" at={storyAt + b.from - 8} volume={i === 0 ? 0.5 : 0.35} />
-          {b.id === "caida" && <Sfx src="boom.wav" at={storyAt + b.from + Math.round(b.duration * 0.42)} volume={0.5} />}
-          {b.id === "llamada" && <Sfx src="ring.wav" at={storyAt + b.from + 4} volume={0.22} />}
-          {b.id === "banda" &&
-            [0, 14, 28, 42].map((o) => <Sfx key={o} src="snare.wav" at={storyAt + b.from + o} volume={0.25} />)}
-          {b.id === "secreto" && <Sfx src="whoosh.wav" at={storyAt + b.from + Math.round(b.duration * 0.55)} volume={0.4} />}
-          {b.id === "exito" &&
-            [0, 8, 16, 24, 32, 40].map((o) => (
-              <Sfx key={o} src="tick.wav" at={storyAt + b.from + Math.round(b.duration * 0.3) + o} volume={0.3} />
+          {b.id === "nombre" && <Sfx src="whoosh.wav" at={storyAt + b.from + Math.round(b.duration * 0.55)} volume={0.4} />}
+          {b.id === "veneno" && <Sfx src="boom.wav" at={storyAt + b.from + Math.round(b.duration * 0.25)} volume={0.45} />}
+          {b.id === "davis" &&
+            [0.45, 0.58, 0.7, 0.82].map((f) => (
+              <Sfx key={f} src="tick.wav" at={storyAt + b.from + Math.round(b.duration * f)} volume={0.5} />
             ))}
+          {b.id === "arresto" && <Sfx src="boom.wav" at={storyAt + b.from + Math.round(b.duration * 0.42) + 30} volume={0.55} />}
+          {b.id === "encierro" && <Sfx src="snare.wav" at={storyAt + b.from + Math.round(b.duration * 0.45) + 14} volume={0.6} />}
+          {b.id === "encierro" && <Sfx src="boom.wav" at={storyAt + b.from + Math.round(b.duration * 0.45) + 14} volume={0.5} />}
         </React.Fragment>
       ))}
     </AbsoluteFill>

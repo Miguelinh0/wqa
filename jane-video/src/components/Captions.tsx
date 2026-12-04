@@ -4,7 +4,7 @@ import { C, MONTSERRAT, clamp } from "./fx";
 
 // Palabras que se resaltan en naranja
 const KEYWORDS =
-  /^(1978|1979|14|jane|jefferson|starship|grace|slick|marty|balin|kantner|mickey|thomas|aynsley|dunbar|journey|craig|chaquico|freiberg|mcpherson|billboard|freedom|point|zero|wet|hot|american|summer|gta|iv|rock|band|orange|cassidy|muerta|exnovia|nunca)$/i;
+  /^(jane|honora|kelley|boston|orfanato|toppan|lowell|nombre|jolly|alegre|sonrisa|morfina|apagaban|1901|1938|davis|cape|cod|murieron|veneno|treinta|asesinatos|cien|demente|taunton|amor|enfermera|muerta)$/i;
 
 type Chunk = { words: string[]; start: number; end: number };
 
