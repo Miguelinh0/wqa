@@ -21,9 +21,9 @@ export const AUDIO = {
 
 // Segundo exacto de la canción donde empieza la parte "Jane you early…"
 // que suena después del gancho. Ajustar cuando llegue el audio.
-export const SONG_DROP_START_SEC = 0;
+export const SONG_DROP_START_SEC = 41.2; // "And Jane, you're early…" (1er coro)
 // Cuántos segundos suena la canción sola antes de seguir con la historia
-export const SONG_DROP_DURATION_SEC = 9;
+export const SONG_DROP_DURATION_SEC = 10;
 // Volumen de la canción de fondo mientras habla el narrador (0 = sin fondo)
 export const MUSIC_BED_VOLUME = 0.12;
 
@@ -83,6 +83,7 @@ export const STORY_BEATS: { id: BeatId; text: string }[] = [
 // Cuando llegue el audio de la historia se pueden fijar a mano los segundos
 // (dentro de historia.mp3) donde empieza cada bloque. Si queda en null se
 // reparten proporcionalmente a la cantidad de palabras.
-export const BEAT_STARTS_SEC: number[] | null = null;
+// Medidos sobre historia.mp3 (transcripción + pausas)
+export const BEAT_STARTS_SEC: number[] | null = [0, 10.8, 21.1, 30.4, 40.6, 50.5, 64.2, 74.3];
 
 export const wordCount = (s: string) => s.trim().split(/\s+/).length;
