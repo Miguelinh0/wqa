@@ -343,8 +343,8 @@ export const VenenoScene: React.FC<P> = ({ duration: D }) => {
               key={i}
               style={{
                 position: "absolute",
-                left: 300,
-                top: 520 + t * 380,
+                left: 678,
+                top: 470 + t * 500,
                 width: 22,
                 height: 32,
                 borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%",
@@ -522,14 +522,42 @@ export const EncierroScene: React.FC<P> = ({ duration: D }) => {
   const sYears = useSp(close + 18, 12);
   return (
     <SceneWrap duration={D} bg="linear-gradient(180deg, #10141a, #050608)">
-      <div style={{ position: "absolute", left: 140, top: 330, opacity: 0.9 }}>
-        <Building width={800} lit={new Array(15).fill(false).map((_, i) => i === 6 && frame % 50 < 35)} color="#0d0e14" windowColor="#cfe8ff" />
+      {/* ventana de la celda: Jane tras los barrotes, a la luz de la luna */}
+      <div
+        style={{
+          position: "absolute",
+          left: 240,
+          top: 300,
+          width: 600,
+          height: 680,
+          borderRadius: "300px 300px 0 0",
+          overflow: "hidden",
+          background: "radial-gradient(circle at 50% 30%, #3a4a5e, #0d121a 75%)",
+          border: "14px solid #22252e",
+          boxShadow: "0 0 80px rgba(143,216,200,0.15), inset 0 0 80px #000",
+        }}
+      >
+        <div style={{ position: "absolute", left: 360, top: 70, width: 110, height: 110, borderRadius: "50%", background: "#e9e4d4", boxShadow: "0 0 60px #e9e4d4" }} />
+        <div
+          style={{
+            position: "absolute",
+            left: 130,
+            top: interpolate(frame, [0, D], [190, 170]),
+            opacity: interpolate(frame, [4, 20], [0, 1], clamp),
+          }}
+        >
+          <Nurse size={320} color="#020203" capColor="#9aa3ad" />
+        </div>
+        {new Array(6).fill(0).map((_, i) => (
+          <div key={i} style={{ position: "absolute", left: 40 + i * 100, top: 0, bottom: 0, width: 18, background: "linear-gradient(90deg,#14161c,#3a3e4a,#14161c)" }} />
+        ))}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 330, height: 18, background: "linear-gradient(180deg,#14161c,#3a3e4a,#14161c)" }} />
       </div>
       {/* "DEMENTE" sello */}
       <div
         style={{
           position: "absolute",
-          top: 640,
+          top: 880,
           width: "100%",
           textAlign: "center",
           opacity: interpolate(frame, [8, 14], [0, 1], clamp) * (1 - g * 0.6),
@@ -569,11 +597,9 @@ export const CierreScene: React.FC<P> = ({ duration: D }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const on = frame < 6 ? 0 : frame < 9 ? 1 : frame < 12 ? 0.2 : frame < 14 ? 1 : frame < 17 ? 0.3 : 1;
-  const reveal = Math.round(D * 0.38);
   const ctaAt = Math.round(D * 0.68);
   const sCta = spring({ frame: frame - ctaAt, fps, config: { damping: 9, mass: 0.6 } });
   const pulse = 1 + Math.sin((frame - ctaAt) * 0.25) * 0.04 * (frame > ctaAt + 15 ? 1 : 0);
-  const nurseIn = interpolate(frame, [reveal, reveal + 20], [0, 1], { ...clamp, easing: EASE_OUT });
   return (
     <SceneWrap duration={D}>
       <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 35%, ${C.pink}${on > 0.5 ? "55" : "11"}, ${C.bg0} 65%)` }} />
@@ -584,38 +610,18 @@ export const CierreScene: React.FC<P> = ({ duration: D }) => {
             "repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 70px), repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 140px)",
         }}
       />
-      {/* la sombra de Jane aparece detrás del neón */}
-      <div style={{ position: "absolute", left: 290, top: 260, opacity: nurseIn * 0.85, scale: String(interpolate(nurseIn, [0, 1], [0.9, 1.05])), filter: `drop-shadow(0 0 30px ${C.red})` }}>
-        <Nurse size={500} color="#020203" capColor={C.cream} />
-      </div>
-      <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center" }}>
+<div style={{ position: "absolute", top: 520, width: "100%", textAlign: "center" }}>
         <div
           style={{
             fontFamily: MONOTON,
-            fontSize: 230,
+            fontSize: 250,
             color: on > 0.5 ? "#fff0f2" : "#4a2a3a",
             textShadow: on > 0.5 ? `0 0 10px #fff, 0 0 30px ${C.red}, 0 0 70px ${C.red}, 0 0 140px ${C.pink}` : "none",
-            opacity: (0.4 + on * 0.6) * interpolate(nurseIn, [0, 1], [1, 0.55]),
+            opacity: 0.4 + on * 0.6,
           }}
         >
           JANE!
         </div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          top: 860,
-          width: "100%",
-          textAlign: "center",
-          fontFamily: MARKER,
-          fontSize: 66,
-          color: C.cream,
-          rotate: "-3deg",
-          textShadow: `0 0 20px ${C.red}`,
-          opacity: nurseIn,
-        }}
-      >
-        ahora sabes quién era
       </div>
       <div
         style={{
